@@ -234,7 +234,7 @@ BeepDump\build.ps1 -TestOnly  # tests only
 py fast\build.py              # after changing the machine code: rebuilds BEEPFAST.* and images in BASIC\, the listings in both READMEs, and FastCode.cs
 ```
 
-`py fast\build.py` needs `e500asm`, `ce140conv`, and Python's Pillow ([BUILD_en.md](BUILD_en.md)).
+`py fast\build.py` needs `e500asm` and Python's Pillow ([BUILD_en.md](BUILD_en.md)).
 
 On Linux and Mac, it also runs directly with the .NET 10 SDK:
 

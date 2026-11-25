@@ -234,7 +234,7 @@ BeepDump\build.ps1 -TestOnly  # テストだけ
 py fast\build.py              # 機械語を変えたとき。BASIC\ の BEEPFAST.* と画像、両方の README のリスト、FastCode.cs を作り直す
 ```
 
-`py fast\build.py` には `e500asm`、`ce140conv`、Python の Pillow が必要です（[BUILD.md](BUILD.md)）。
+`py fast\build.py` には `e500asm` と Python の Pillow が必要です（[BUILD.md](BUILD.md)）。
 
 Linux と Mac では .NET 10 SDK があれば、そのまま動かせます。
 

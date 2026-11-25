@@ -31,7 +31,6 @@ def tool(variable, name):
 
 
 ASM = tool('E500ASM', 'e500asm')
-CONV = tool('CE140CONV', 'ce140conv')
 BASIC = HERE.parent / 'BASIC'
 PER_LINE = 16
 FIRST_DATA = 100
@@ -117,6 +116,11 @@ def listing_image(source, target, title):
     image.save(target)
 
 
+def write_bas(path, text):
+    """CE-140F から LOAD するテキスト。改行は CR+LF、最後の行にも付け、末尾の 1Ah は付けない。"""
+    path.write_text('\n'.join(text.splitlines()) + '\n', encoding='ascii', newline='\r\n')
+
+
 def main():
     code = assemble()
     text = listing(PROGRAM, code)
@@ -128,11 +132,8 @@ def main():
     first = '1 行目は行番号なし。最初に 1 回だけ実行 / Line 1 has no number: run it once first'
     for name, title in (('BEEPFAST', ['機械語版 / Machine-code version', first]), ('BEEPDUMP', ['BASIC 版 / BASIC version'])):
         listing_image(BASIC / f'{name}.TXT', BASIC / f'{name}.png', title)
-    with tempfile.TemporaryDirectory() as folder:
-        numbered = Path(folder) / 'BEEPFAST.TXT'
-        numbered.write_text(text.split('\n', 1)[1], encoding='ascii', newline='\r\n')
-        subprocess.run([str(CONV), 'text2bas', '--no-eof', str(numbered), str(BASIC / 'BEEPFAST.BAS')], check=True)
-    subprocess.run([str(CONV), 'text2bas', '--no-eof', str(BASIC / 'BEEPDUMP.TXT'), str(BASIC / 'BEEPDUMP.BAS')], check=True)
+    write_bas(BASIC / 'BEEPFAST.BAS', text.split('\n', 1)[1])
+    write_bas(BASIC / 'BEEPDUMP.BAS', (BASIC / 'BEEPDUMP.TXT').read_text(encoding='ascii'))
     learn = ', '.join(f'0x{b:02X}' for b in code[:128])
     (HERE.parent / 'BeepDump/src/BeepDump.Core/FastCode.cs').write_text(
         'namespace BeepDump.Core;\n\n'

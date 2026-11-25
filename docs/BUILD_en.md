@@ -127,11 +127,11 @@ Compress-Archive -Path app\cli\win-x64\beepdump.exe -DestinationPath beepdump-wi
 
 The application build does not need these. They are only for making changes. Run the commands at the top of the repository.
 
-`fast\build.py` needs `e500asm`, an SC62015 assembler, and `ce140conv`, which converts text to a CE-140F BAS file. Put them on your `PATH`, or give their locations in the environment variables `E500ASM` and `CE140CONV`. The generated files are in the repository, so you do not need these unless you change the machine code or listings.
+`fast\build.py` needs `e500asm`, an SC62015 assembler. Put it on your `PATH`, or give its location in the environment variable `E500ASM`. The generated files are in the repository, so you do not need it unless you change the machine code or listings.
 
 | What it makes | Command | Needs |
 |---|---|---|
-| Machine code, listings, listing images, and the listings in the READMEs | `py fast\build.py` | Python, Pillow (`py -m pip install pillow`), `e500asm.exe`, `ce140conv.exe`, and the Windows fonts Consolas and Meiryo |
+| Machine code, listings, listing images, and the listings in the READMEs | `py fast\build.py` | Python, Pillow (`py -m pip install pillow`), `e500asm.exe`, and the Windows fonts Consolas and Meiryo |
 | Figures | `py docs\figures\build_figures.py` | Python |
 | Figure data | `py docs\figures\extract_data.py WORKDIR ROMDIR` | Python, NumPy, SciPy, real recordings, reference ROMs, and their analysis output (none in the repository). `data.json` is normally used as it is |
 

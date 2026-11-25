@@ -127,11 +127,11 @@ Compress-Archive -Path app\cli\win-x64\beepdump.exe -DestinationPath beepdump-wi
 
 アプリのビルドには要りません。変更するときだけ使います。コマンドはリポジトリの一番上のフォルダで実行します。
 
-`fast\build.py` には、SC62015 のアセンブラ `e500asm` と、テキストを CE-140F の BAS に変換する `ce140conv` が必要です。`PATH` に置くか、環境変数 `E500ASM` と `CE140CONV` で場所を指定します。生成したファイルはリポジトリに入っているので、機械語やリストを変えないなら要りません。
+`fast\build.py` には、SC62015 のアセンブラ `e500asm` が必要です。`PATH` に置くか、環境変数 `E500ASM` で場所を指定します。生成したファイルはリポジトリに入っているので、機械語やリストを変えないなら要りません。
 
 | 作るもの | コマンド | 必要なもの |
 |---|---|---|
-| 機械語、リスト、リストの画像、README のリスト（環境変数の設定は上のとおり） | `py fast\build.py` | Python、Pillow（`py -m pip install pillow`）、`e500asm.exe`、`ce140conv.exe`、Windows のフォント（Consolas、メイリオ） |
+| 機械語、リスト、リストの画像、README のリスト（環境変数の設定は上のとおり） | `py fast\build.py` | Python、Pillow（`py -m pip install pillow`）、`e500asm.exe`、Windows のフォント（Consolas、メイリオ） |
 | 図 | `py docs\figures\build_figures.py` | Python |
 | 図のデータ | `py docs\figures\extract_data.py 作業フォルダ ROMのフォルダ` | Python、NumPy、SciPy。実機の録音と正解の ROM、その解析の出力が要ります（リポジトリにはありません）。ふつうは `data.json` をそのまま使います |
 
