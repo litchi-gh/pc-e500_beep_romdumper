@@ -243,15 +243,16 @@ public static class FastDecoder
                 // 物音で塊が割れると番号がずれるので、いちばん近い読めたブロックから番地を求める
                 RejectStrayAddresses(addresses);
                 int[] known = Enumerable.Range(0, blocks.Length).Where(i => addresses[i] >= 0).ToArray();
-                if (known.Length > 0)
-                    for (int i = 0; i < blocks.Length; i++)
-                    {
-                        int near = known.MinBy(n => Math.Abs(n - i));
-                        int address = addresses[near] + (i - near) * Decoder.DataBytes;
-                        bool Wants(int a) => a >= 0 && a <= LastAddress && wanted(a);
-                        // 塊が割れると番号が 1 つずれることがあるので、前後の番地も見る
-                        skip[i] = addresses[i] < 0 && !Wants(address) && !Wants(address + Decoder.DataBytes) && !Wants(address - Decoder.DataBytes);
-                    }
+                // 見本が 1 つも読めなければ、このパターンは学び損ねている。全部のブロックを読んでも読めないので、時間をかけない
+                if (known.Length == 0) return [];
+                for (int i = 0; i < blocks.Length; i++)
+                {
+                    int near = known.MinBy(n => Math.Abs(n - i));
+                    int address = addresses[near] + (i - near) * Decoder.DataBytes;
+                    bool Wants(int a) => a >= 0 && a <= LastAddress && wanted(a);
+                    // 塊が割れると番号が 1 つずれることがあるので、前後の番地も見る
+                    skip[i] = addresses[i] < 0 && !Wants(address) && !Wants(address + Decoder.DataBytes) && !Wants(address - Decoder.DataBytes);
+                }
             }
             int finished = 0;
             Parallel.For(0, blocks.Length, i =>
